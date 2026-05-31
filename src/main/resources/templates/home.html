@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Taco Cloud MongoDB</title>
+    <style>
+        body { font-family: "Malgun Gothic", sans-serif; background: #f3fbf7; margin: 0; color: #18362f; }
+        .wrap { max-width: 980px; margin: 0 auto; text-align: center; padding: 72px 24px; }
+        h1 { font-size: 54px; margin: 18px 0; }
+        p { font-size: 22px; line-height: 1.7; }
+        a.button { display: inline-block; margin-top: 28px; padding: 14px 28px; border-radius: 999px; text-decoration: none; background: #fff; border: 2px solid #11a36a; color: #0c5f42; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div style="font-size:88px;">TACO</div>
+    <h1>Welcome to Taco Cloud Security</h1>
+    <p>Spring Security와 MongoDB Repository를 이용한 로그인/회원가입 보안 실습입니다.</p>
+    <p>Student: 2022810044 유지우</p>
+    <a class="button" th:href="@{/register}">Register</a>
+    <a class="button" th:href="@{/login}">Login</a>
+    <a class="button" th:href="@{/design}">Design your taco</a>
+</div>
+</body>
+</html>

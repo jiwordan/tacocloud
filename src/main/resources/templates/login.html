@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: "Malgun Gothic", sans-serif; background: #f4f7fb; margin: 0; color: #182536; }
+        .wrap { max-width: 460px; margin: 0 auto; padding: 78px 24px; }
+        h1 { font-size: 44px; margin: 0 0 10px; text-align: center; }
+        .student { color: #0c6b4b; font-weight: bold; margin-bottom: 22px; text-align: center; }
+        .message { border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+        .error { background: #fde2e1; color: #9b1c1c; }
+        .success { background: #dcfce7; color: #166534; }
+        .card { background: #fff; border: 1px solid #d7e0ea; border-radius: 18px; padding: 22px; }
+        input { box-sizing: border-box; width: 100%; padding: 13px 14px; margin-bottom: 14px; border: 1px solid #b8c5d4; border-radius: 10px; font-size: 16px; }
+        button { width: 100%; padding: 13px 16px; border: 0; border-radius: 12px; background: #1478f2; color: #fff; font-size: 18px; font-weight: bold; }
+        .links { margin-top: 16px; text-align: center; }
+        .links a { color: #0b6bbf; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Please sign in</h1>
+    <div class="student">Student: 2022810044 유지우</div>
+
+    <div class="message error" th:if="${param.error}">아이디 또는 비밀번호가 올바르지 않습니다.</div>
+    <div class="message success" th:if="${param.registered}">회원가입이 완료되었습니다. 로그인하세요.</div>
+    <div class="message success" th:if="${param.logout}">로그아웃되었습니다.</div>
+
+    <form class="card" th:method="post" th:action="@{/login}">
+        <input type="text" name="username" placeholder="Username" autocomplete="username">
+        <input type="password" name="password" placeholder="Password" autocomplete="current-password">
+        <button type="submit">Sign in</button>
+    </form>
+
+    <div class="links">
+        계정이 없으면 <a th:href="@{/register}">회원가입</a>
+    </div>
+</div>
+</body>
+</html>

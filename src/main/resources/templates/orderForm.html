@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Taco</title>
+    <style>
+        body { font-family: "Malgun Gothic", sans-serif; background: #fffaf3; margin: 0; color: #2a2420; }
+        .wrap { max-width: 860px; margin: 0 auto; padding: 34px 24px 60px; }
+        .student { color: #0c6b4b; font-weight: bold; margin-bottom: 18px; }
+        .card { background: #fff; border: 1px solid #ead8c1; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+        .field { margin-bottom: 14px; }
+        input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #ccb79f; font-size: 15px; }
+        .error { color: #b42318; font-size: 14px; margin-top: 4px; }
+        .submit { padding: 12px 22px; font-size: 16px; font-weight: bold; border: 0; border-radius: 12px; background: #0b8f62; color: #fff; }
+        .hint { color: #0c6b4b; margin-bottom: 18px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Enter your delivery information</h1>
+    <div class="student">Student: 2022810044 유지우</div>
+    <div class="hint">현재 주문 문서에 포함될 타코 수: <strong th:text="${#lists.size(tacoOrder.tacos)}">0</strong></div>
+
+    <form method="post" th:action="@{/orders}" th:object="${tacoOrder}">
+        <div class="card">
+            <div class="field">
+                <input type="text" th:field="*{deliveryName}" placeholder="Name">
+                <div class="error" th:if="${#fields.hasErrors('deliveryName')}" th:errors="*{deliveryName}">Name error</div>
+            </div>
+            <div class="field">
+                <input type="text" th:field="*{deliveryStreet}" placeholder="Street address">
+                <div class="error" th:if="${#fields.hasErrors('deliveryStreet')}" th:errors="*{deliveryStreet}">Street error</div>
+            </div>
+            <div class="field">
+                <input type="text" th:field="*{deliveryCity}" placeholder="City">
+                <div class="error" th:if="${#fields.hasErrors('deliveryCity')}" th:errors="*{deliveryCity}">City error</div>
+            </div>
+            <div class="field">
+                <input type="text" th:field="*{deliveryState}" placeholder="State">
+                <div class="error" th:if="${#fields.hasErrors('deliveryState')}" th:errors="*{deliveryState}">State error</div>
+            </div>
+            <div class="field">
+                <input type="text" th:field="*{deliveryZip}" placeholder="Zip">
+                <div class="error" th:if="${#fields.hasErrors('deliveryZip')}" th:errors="*{deliveryZip}">Zip error</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="field">
+                <input type="text" th:field="*{ccNumber}" placeholder="Credit card number">
+                <div class="error" th:if="${#fields.hasErrors('ccNumber')}" th:errors="*{ccNumber}">Card error</div>
+            </div>
+            <div class="field">
+                <input type="text" th:field="*{ccExpiration}" placeholder="MM/YY">
+                <div class="error" th:if="${#fields.hasErrors('ccExpiration')}" th:errors="*{ccExpiration}">Expiration error</div>
+            </div>
+            <div class="field">
+                <input type="text" th:field="*{ccCVV}" placeholder="CVV">
+                <div class="error" th:if="${#fields.hasErrors('ccCVV')}" th:errors="*{ccCVV}">CVV error</div>
+            </div>
+        </div>
+
+        <button class="submit" type="submit">Submit order</button>
+    </form>
+</div>
+</body>
+</html>
